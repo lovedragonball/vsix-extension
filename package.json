@@ -1,0 +1,72 @@
+{
+    "name": "auto-accept-cdp",
+    "displayName": "Auto Accept Antigravity (AAA)",
+    "description": "Automatically accept AI-generated code changes in Antigravity IDE. Save time with one-click automation for Accept, Accept All, Retry, and Allow buttons.",
+    "version": "1.8.3",
+    "publisher": "antigravity-user",
+    "icon": "icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/lovedragonball/auto-accept-extension"
+    },
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other",
+        "Machine Learning",
+        "Programming Languages"
+    ],
+    "keywords": [
+        "auto accept",
+        "antigravity",
+        "ai",
+        "automation",
+        "productivity",
+        "code assistant",
+        "accept all",
+        "copilot"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "autoAccept.toggle",
+                "title": "Auto Accept: Toggle"
+            },
+            {
+                "command": "autoAccept.statusBarClick",
+                "title": "Auto Accept: Status Bar Click"
+            },
+            {
+                "command": "autoAccept.stop",
+                "title": "Auto Accept: Stop"
+            },
+            {
+                "command": "autoAccept.openSettings",
+                "title": "Auto Accept: Open Settings"
+            },
+            {
+                "command": "autoAccept.enterLicenseKey",
+                "title": "Auto Accept: Enter License Key"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run build:prod",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "obfuscate": "node obfuscate.js",
+        "build:prod": "npm run compile && npm run obfuscate",
+        "package": "npx @vscode/vsce package --no-dependencies"
+    },
+    "devDependencies": {
+        "@types/node": "^18.0.0",
+        "@types/vscode": "^1.74.0",
+        "javascript-obfuscator": "^5.1.0",
+        "typescript": "^5.0.0"
+    }
+}
